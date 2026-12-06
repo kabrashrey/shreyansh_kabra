@@ -53,7 +53,7 @@ export interface Education {
 }
 
 export interface Social {
-  name: "LinkedIn" | "GitHub" | "Email";
+  name: "LinkedIn" | "GitHub";
   url: string;
 }
 
@@ -61,7 +61,6 @@ export interface Profile {
   name: string;
   headline: string;
   location: string;
-  email: string;
   photo: string;
   heroTitles: string[];
   tagline: string;
@@ -78,7 +77,6 @@ export const profile: Profile = {
   name: "Shreyansh Kabra",
   headline: "Software Engineer",
   location: "Los Angeles, CA",
-  email: "kabras@usc.edu",
   photo,
   repo: "https://github.com/kabrashrey/shreyansh_kabra",
 
@@ -288,7 +286,6 @@ export const profile: Profile = {
   socials: [
     { name: "LinkedIn", url: "https://www.linkedin.com/in/shreyansh-kabra/" },
     { name: "GitHub", url: "https://github.com/kabrashrey" },
-    { name: "Email", url: "mailto:kabras@usc.edu" },
   ],
 };
 

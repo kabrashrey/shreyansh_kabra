@@ -2,7 +2,7 @@ import { useContext, useEffect, useRef, useState } from "react";
 import type { ReactNode } from "react";
 import { ThemeContext } from "../../context/themeContext";
 import { profile, socialUrl } from "../../data/profile";
-import { copyEmail, openProject } from "../../utils/ui";
+import { openProject } from "../../utils/ui";
 import resume from "../../assets/Shreyansh_Kabra.pdf";
 
 interface Props {
@@ -35,7 +35,6 @@ const COMMANDS: Record<string, string> = {
   cat: "cat [about|resume|project <n>]",
   open: "open [github|linkedin|resume|project <n>]",
   goto: `goto [${Object.keys(SECTIONS).join("|")}]`,
-  email: "copy my email address",
   theme: "theme [light|dark]",
   clear: "clear the screen",
   exit: "back to the command palette",
@@ -175,9 +174,6 @@ const Terminal = ({ onExit, onClose }: Props) => {
           return null;
         }
         return { error: `usage: goto [${Object.keys(SECTIONS).join("|")}]` };
-      case "email":
-        copyEmail(profile.email);
-        return `${profile.email} (copied)`;
       case "theme":
         if (arg && arg !== "light" && arg !== "dark")
           return { error: "usage: theme [light|dark]" };
@@ -191,7 +187,7 @@ const Terminal = ({ onExit, onClose }: Props) => {
         return null;
       case "sudo":
         return args.join(" ") === "hire-me"
-          ? `[sudo] permission granted. Reach out at ${profile.email} ✦`
+          ? `[sudo] permission granted. Reach out on LinkedIn: ${socialUrl("LinkedIn")} ✦`
           : { error: "sudo: nice try." };
       default:
         return { error: `command not found: ${cmd}. Type \`help\`.` };

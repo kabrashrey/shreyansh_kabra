@@ -1,15 +1,12 @@
 import "./communication.scss";
-import { FaLinkedin, FaGithub, FaEnvelope } from "react-icons/fa";
+import { FaLinkedin, FaGithub } from "react-icons/fa";
 import { useScrollAnimation } from "../../hooks/useScrollAnimation";
-import { FiCopy } from "react-icons/fi";
 import { profile } from "../../data/profile";
-import { copyEmail } from "../../utils/ui";
 
 // Presentation per social; URLs come from the profile
 const socialStyle = {
   LinkedIn: { icon: FaLinkedin, color: "#0077B5" },
   GitHub: { icon: FaGithub, color: "#333" },
-  Email: { icon: FaEnvelope, color: "#EA4335" },
 };
 
 const socialLinks = profile.socials.map((s) => ({
@@ -29,7 +26,7 @@ const Communication = () => {
         <h2 className="section-heading">Let's Connect</h2>
         <p className="subheading">
           I'm always open to discussing new opportunities, tech ideas, or
-          collaboration. Reach out!
+          collaboration. Reach out on LinkedIn!
         </p>
 
         <div className="social-links">
@@ -50,16 +47,6 @@ const Communication = () => {
             </a>
           ))}
         </div>
-
-        <button
-          type="button"
-          className="copy-email"
-          onClick={() => copyEmail(profile.email)}
-          aria-label={`Copy email address ${profile.email}`}
-        >
-          {profile.email}
-          <FiCopy />
-        </button>
       </div>
     </section>
   );

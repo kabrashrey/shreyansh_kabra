@@ -17,30 +17,6 @@ export const openProject = (title: string) => {
   window.dispatchEvent(new CustomEvent(OPEN_PROJECT_EVENT, { detail: title }));
 };
 
-/** Copy text to the clipboard, falling back to a hidden textarea. */
-export const copyText = async (text: string): Promise<boolean> => {
-  try {
-    await navigator.clipboard.writeText(text);
-    return true;
-  } catch {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    const ok = document.execCommand("copy");
-    ta.remove();
-    return ok;
-  }
-};
-
-export const copyEmail = async (email: string) => {
-  const ok = await copyText(email);
-  showToast(ok ? `Copied ${email}` : "Couldn't copy — email is " + email);
-};
-
 // ── Recently viewed projects (per-visitor convenience, localStorage) ──
 const RECENT_KEY = "recentProjects";
 const RECENT_MAX = 3;

@@ -13,7 +13,6 @@ import {
   FiMoon,
   FiSearch,
   FiCornerDownLeft,
-  FiCopy,
   FiTerminal,
   FiClock,
   FiExternalLink,
@@ -24,7 +23,7 @@ import "./commandPalette.scss";
 import { ThemeContext } from "../../context/themeContext";
 import resume from "../../assets/Shreyansh_Kabra.pdf";
 import { profile, socialUrl } from "../../data/profile";
-import { copyEmail, getRecentProjects, openProject } from "../../utils/ui";
+import { getRecentProjects, openProject } from "../../utils/ui";
 import Terminal from "./Terminal";
 
 interface Command {
@@ -88,7 +87,7 @@ const CommandPalette = () => {
         id: "contact",
         label: "Go to Contact",
         Icon: FiMail,
-        keywords: "email connect reach",
+        keywords: "connect reach linkedin",
         run: go("#contact"),
       },
       {
@@ -115,14 +114,6 @@ const CommandPalette = () => {
         label: "Open LinkedIn",
         Icon: FaLinkedin,
         run: openUrl(socialUrl("LinkedIn")),
-      },
-      {
-        id: "copy-email",
-        label: "Copy email address",
-        hint: profile.email,
-        Icon: FiCopy,
-        keywords: "contact mail clipboard",
-        run: () => copyEmail(profile.email),
       },
       {
         id: "terminal",

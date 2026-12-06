@@ -26,7 +26,7 @@ Personal portfolio site for Shreyansh Kabra — Software Engineer (Backend · Cl
 - ⌘K command palette with project search, recently viewed projects, and a
   built-in terminal (type `>`: `help`, `whoami`, `ls projects`, `open resume`…)
 - Keyboard shortcuts: `g` + section key, `t` theme, `/` palette, `?` help
-- Circular-reveal theme switch (View Transitions API), click-to-copy email
+- Circular-reveal theme switch (View Transitions API), LinkedIn as the contact channel
 - Lazy-loaded sections with loading skeletons
 - Prerendered HTML, SEO + Open Graph / Twitter social preview
 - Machine-readable profile generated at build time: JSON-LD `Person` schema,

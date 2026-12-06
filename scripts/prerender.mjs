@@ -16,7 +16,6 @@ const { render, profile, siteUrl } = await import(
 const appHtml = await render();
 
 const abs = (path) => new URL(path, siteUrl).href;
-const email = profile.email;
 const socialUrl = (name) =>
   profile.socials.find((s) => s.name === name)?.url ?? "";
 
@@ -29,7 +28,6 @@ const jsonLd = {
   description: profile.tagline,
   url: siteUrl,
   image: abs(profile.photo),
-  email: `mailto:${email}`,
   address: { "@type": "PostalAddress", addressLocality: profile.location },
   sameAs: profile.socials
     .filter((s) => s.url.startsWith("http"))
@@ -52,7 +50,7 @@ const resumeMd = [
   "",
   `> ${profile.tagline}`,
   "",
-  `${profile.headline} · ${profile.location} · ${email}`,
+  `${profile.headline} · ${profile.location}`,
   "",
   profile.socials
     .filter((s) => s.url.startsWith("http"))
@@ -114,8 +112,7 @@ const llmsTxt = [
   `- [Full profile](${abs("llms-full.txt")}): about, experience, projects, skills and education in one file`,
   `- [Résumé (Markdown)](${abs("resume.md")}): same content, résumé layout`,
   `- [GitHub](${socialUrl("GitHub")}): source code and repositories`,
-  `- [LinkedIn](${socialUrl("LinkedIn")}): professional profile`,
-  `- Contact: ${email}`,
+  `- [LinkedIn](${socialUrl("LinkedIn")}): professional profile; best way to get in touch`,
   "",
   "## Projects",
   "",
