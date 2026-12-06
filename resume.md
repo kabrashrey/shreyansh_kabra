@@ -53,6 +53,12 @@ Tech: Python, Async, REST APIs, ServiceNow, Automation
 
 ## Projects
 
+### [Clinical-Trial Matcher with a Trial-Site Agent](https://github.com/kabrashrey/csci599-capstone)
+
+LangGraph agent that matches de-identified patient notes to ClinicalTrials.gov trials with iterative RAG, then sends human-approved referrals to a trial-site agent over A2A. Blocked 11/11 prompt-injection attacks.
+
+Tech: Python, LangGraph, FastAPI, A2A, Cloud Run, Firestore
+
 ### [Artist Search – Web App](https://github.com/kabrashrey/artsy-search)
 
 Full-stack app integrating Artsy API to explore 100K+ artists. JWT auth, MongoDB, deployed on GCP with perfect Lighthouse scores.

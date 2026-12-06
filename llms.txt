@@ -13,6 +13,7 @@ This site is a single-page portfolio rendered with React. The files below contai
 
 ## Projects
 
+- [Clinical-Trial Matcher with a Trial-Site Agent](https://github.com/kabrashrey/csci599-capstone): LangGraph agent that matches de-identified patient notes to ClinicalTrials.gov trials with iterative RAG, then sends human-approved referrals to a trial-site agent over A2A. Blocked 11/11 prompt-injection attacks.
 - [Artist Search – Web App](https://github.com/kabrashrey/artsy-search): Full-stack app integrating Artsy API to explore 100K+ artists. JWT auth, MongoDB, deployed on GCP with perfect Lighthouse scores.
 - [Artist Search – Android App](https://github.com/kabrashrey/artsy-mobile-app): Native Android app with Kotlin and Node.js backend for Artsy's database. Token-based auth and MongoDB persistence.
 - [Portfolio Website](https://github.com/kabrashrey/shreyansh_kabra): Personal portfolio built with React, TypeScript, and Vite. Dark/light mode, responsive layout, and optimized loading.
