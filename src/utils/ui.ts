@@ -3,12 +3,7 @@
  * (like the existing "open-command-palette") so they stay decoupled.
  */
 
-export const TOAST_EVENT = "show-toast";
 export const OPEN_PROJECT_EVENT = "open-project";
-
-/** Show a short status message via the global <Toast />. */
-export const showToast = (message: string) =>
-  window.dispatchEvent(new CustomEvent(TOAST_EVENT, { detail: message }));
 
 /** Ask the Projects section to open a project's modal by title. */
 export const openProject = (title: string) => {

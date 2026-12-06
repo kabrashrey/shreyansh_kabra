@@ -18,6 +18,7 @@ import trafficImg from "../assets/traffic_analysis.webp";
 import tensorflowImg from "../assets/TL.webp";
 import nlpImg from "../assets/nlp.webp";
 import dlImg from "../assets/multi_hop.webp";
+import clinicalTrialImg from "../assets/clinical_trial.jpg";
 
 export interface Experience {
   company: string;
@@ -156,6 +157,21 @@ export const profile: Profile = {
   ],
 
   projects: [
+    {
+      title: "Clinical-Trial Matcher with a Trial-Site Agent",
+      image: clinicalTrialImg,
+      github: "https://github.com/kabrashrey/csci599-capstone",
+      description:
+        "LangGraph agent that matches de-identified patient notes to ClinicalTrials.gov trials with iterative RAG, then sends human-approved referrals to a trial-site agent over A2A. Blocked 11/11 prompt-injection attacks.",
+      techStack: [
+        "Python",
+        "LangGraph",
+        "FastAPI",
+        "A2A",
+        "Cloud Run",
+        "Firestore",
+      ],
+    },
     {
       title: "Artist Search – Web App",
       image: artsyWeb,

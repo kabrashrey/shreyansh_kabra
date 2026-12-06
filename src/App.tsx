@@ -16,7 +16,6 @@ import ScrollProgress from "./components/scrollProgress/ScrollProgress";
 import Ambient from "./components/ambient/Ambient";
 import CommandPalette from "./components/commandPalette/CommandPalette";
 import KeyboardShortcuts from "./components/shortcuts/KeyboardShortcuts";
-import Toast from "./components/toast/Toast";
 import Hero from "./components/hero/hero";
 import About from "./components/about/about";
 import SectionSkeleton from "./components/skeleton/SectionSkeleton";
@@ -44,7 +43,6 @@ function App() {
       <Ambient />
       <CommandPalette />
       <KeyboardShortcuts />
-      <Toast />
       <ScrollProgress />
       <Navbar />
       <main className="content" id="main">
