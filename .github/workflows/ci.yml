@@ -16,7 +16,7 @@ jobs:
     name: Compile résumé
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       # src/assets/Shreyansh_Kabra.tex -> Shreyansh_Kabra.pdf (pdflatex)
       - uses: xu-cheng/latex-action@v3
@@ -25,7 +25,7 @@ jobs:
           root_file: Shreyansh_Kabra.tex
 
       # The site imports the PDF, so every job below needs it
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: resume-pdf
           path: src/assets/Shreyansh_Kabra.pdf
@@ -36,14 +36,14 @@ jobs:
     runs-on: ubuntu-latest
     needs: resume
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: resume-pdf
           path: src/assets
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -59,14 +59,14 @@ jobs:
     runs-on: ubuntu-latest
     needs: check
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: resume-pdf
           path: src/assets
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -78,7 +78,7 @@ jobs:
       - run: npm test
       - run: npx @lhci/cli@0.15.1 autorun
       # HTML reports, downloadable from the workflow run
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: always()
         with:
           name: lighthouse-report
@@ -95,14 +95,14 @@ jobs:
       # Set to build:domain when moving to the custom domain (see README)
       BUILD_SCRIPT: build
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@v7
         with:
           name: resume-pdf
           path: src/assets
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v5
         with:
           node-version: 22
           cache: npm
@@ -110,10 +110,11 @@ jobs:
       - run: npm ci
       - run: npm run "$BUILD_SCRIPT"
       - run: npm test
-      # Same as `npm run deploy`, pushed as the Actions bot
-      - run: >
-          npx gh-pages -d dist
-          -u "github-actions[bot] <41898282+github-actions[bot]@users.noreply.github.com>"
-          -r "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+      # Same as `npm run deploy`, committed as the Actions bot. gh-pages reads
+      # the author from git config (its -u parser rejects "[bot]" names).
+      - run: |
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          npx gh-pages -d dist -r "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
