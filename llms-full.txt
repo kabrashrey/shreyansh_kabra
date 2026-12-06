@@ -2,7 +2,7 @@
 
 > Backend & cloud engineer building scalable, observable systems — from edge-to-cloud platforms and distributed caching to LLM & RAG applications.
 
-Software Engineer · Los Angeles, CA · kabras@usc.edu
+Software Engineer · Los Angeles, CA
 
 - LinkedIn: https://www.linkedin.com/in/shreyansh-kabra/
 - GitHub: https://github.com/kabrashrey

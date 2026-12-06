@@ -9,8 +9,7 @@ This site is a single-page portfolio rendered with React. The files below contai
 - [Full profile](https://kabrashrey.github.io/shreyansh_kabra/llms-full.txt): about, experience, projects, skills and education in one file
 - [Résumé (Markdown)](https://kabrashrey.github.io/shreyansh_kabra/resume.md): same content, résumé layout
 - [GitHub](https://github.com/kabrashrey): source code and repositories
-- [LinkedIn](https://www.linkedin.com/in/shreyansh-kabra/): professional profile
-- Contact: kabras@usc.edu
+- [LinkedIn](https://www.linkedin.com/in/shreyansh-kabra/): professional profile; best way to get in touch
 
 ## Projects
 
