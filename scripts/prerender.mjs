@@ -68,10 +68,9 @@ const resumeMd = [
     "",
     `${e.duration}`,
     "",
-    ...e.highlights.map((h) => `- ${h}`),
-    "",
-    `Tech: ${e.techStack.join(", ")}`,
-    "",
+    // Upcoming roles have no highlights or tech yet: skip those lines
+    ...(e.highlights.length ? [...e.highlights.map((h) => `- ${h}`), ""] : []),
+    ...(e.techStack.length ? [`Tech: ${e.techStack.join(", ")}`, ""] : []),
   ]),
   "## Projects",
   "",

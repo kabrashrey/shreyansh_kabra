@@ -15,7 +15,8 @@ Personal portfolio site for Shreyansh Kabra — Software Engineer (Backend · Cl
   theme: Instrument Serif, Inter Tight, IBM Plex Mono (self-hosted via
   Fontsource), vermilion accent
 - **react-icons** for iconography
-- Deployed to **GitHub Pages** via `gh-pages`
+- Deployed to **GitHub Pages** by GitHub Actions (`gh-pages` branch)
+- Résumé PDF compiled from LaTeX (`src/assets/Shreyansh_Kabra.tex`) in CI
 
 ## Features
 
@@ -53,20 +54,26 @@ warns below 90). Lighthouse HTML reports are attached to each workflow run.
 
 ## Deployment
 
-**GitHub Pages (project subpath):**
+Push to `main`. GitHub Actions (`.github/workflows/ci.yml`) then:
 
-```bash
-npm run deploy
-```
+1. compiles `src/assets/Shreyansh_Kabra.tex` into `Shreyansh_Kabra.pdf` (pdflatex);
+2. lints, builds, runs the tests and the Lighthouse budget;
+3. if all pass, builds again and pushes `dist/` to the `gh-pages` branch.
 
-**Custom domain:**
+So editing the `.tex` and pushing is all it takes to update the résumé on the
+site. Pull requests run steps 1–2 only.
 
-```bash
-npm run deploy:domain
-```
+**Running locally:** the PDF is generated, not committed (it's in
+`.gitignore`), and the site imports it. Before `npm run dev` or
+`npm run build`, either drop a copy at `src/assets/Shreyansh_Kabra.pdf`, or
+install LaTeX (`brew install --cask basictex`) and run
+`pdflatex Shreyansh_Kabra.tex` inside `src/assets/`.
 
-This builds with base `/` and writes `dist/CNAME`, so the domain set in
-GitHub survives every deploy.
+`npm run deploy` / `npm run deploy:domain` still work as a manual fallback, but
+they publish whatever PDF is on your machine.
+
+`npm run build:domain` builds with base `/` and writes `dist/CNAME`, so the
+domain set in GitHub survives every deploy.
 
 ### Moving to a custom domain
 
@@ -74,18 +81,21 @@ GitHub survives every deploy.
    placeholder). Nothing else holds the domain.
 2. Verify the domain in your GitHub account settings (**Settings → Pages →
    Add a domain**), so nobody else can take it over.
-3. Run `npm run deploy:domain`. Its CNAME file adds the domain to the repo's
-   Pages settings. GitHub says to add the domain before configuring DNS.
+3. In `.github/workflows/ci.yml`, set `BUILD_SCRIPT: build:domain` in the
+   `deploy` job and push to `main`. The CNAME file in that build adds the
+   domain to the repo's Pages settings. GitHub says to add the domain before configuring DNS.
 4. Right away, at your DNS provider, point the domain at GitHub Pages:
    [GitHub docs: managing a custom domain](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
    The site may be unreachable until DNS propagates, which can take up to 24 hours.
 5. In the repository: **Settings → Pages** → enable **Enforce HTTPS** once
    the certificate is issued.
-6. Update the **Live** link at the top of this README.
+6. Update the **Live** link at the top of this README and the Portfolio link
+   in `src/assets/Shreyansh_Kabra.tex`.
 
-After the switch, deploy only with `npm run deploy:domain`. Plain
-`npm run deploy` would publish the `/shreyansh_kabra/` build without a CNAME
-and switch the site back to github.io. Check afterwards whether
+After the switch, leave `BUILD_SCRIPT` as `build:domain`, and if you deploy by
+hand, use only `npm run deploy:domain`. A plain `build` publishes the
+`/shreyansh_kabra/` build without a CNAME and switches the site back to
+github.io. Check afterwards whether
 `kabrashrey.github.io/shreyansh_kabra/` redirects to the new domain. GitHub's
 docs don't say either way.
 

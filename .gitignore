@@ -38,3 +38,11 @@ dist-ssr
 # Lighthouse CI local reports
 .lighthouseci/
 lhci-report/
+
+# Résumé PDF is compiled from src/assets/Shreyansh_Kabra.tex in CI
+src/assets/Shreyansh_Kabra.pdf
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.synctex.gz

@@ -1,0 +1,212 @@
+\documentclass[letterpaper,10pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage[left=0.5in, top=0.5in, bottom=0.5in, right=0.5in]{geometry}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\usepackage{fontawesome5}
+\usepackage{multicol}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\setlength{\multicolsep}{-3.0pt}
+\setlength{\columnsep}{-1pt}
+\input{glyphtounicode}
+\hypersetup{
+    colorlinks=true,
+    linkcolor=black,
+    filecolor=black,
+    citecolor = black,
+    urlcolor=blue,
+    }
+\pagestyle{fancy}
+
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+\setlength{\footskip}{13.59999pt}
+
+% Margins already set by the geometry load above (0.5in all sides)
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Sections formatting
+\usepackage{titlesec}
+\titleformat{\section}{
+  \vspace{0pt}\scshape\raggedright\large\bfseries
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+\titlespacing{\section}{0pt}{10pt plus 2pt minus 1pt}{8pt plus 2pt minus 1pt}
+
+% Ensure that generate pdf is machine readable/ATS parsable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+    \item\small{
+    {#1 \vspace{-4pt}}
+  }
+}
+
+%-------------------------
+% Custom commands
+% \newcommand{\resumeCoursework}[1]{\item\small{\textbf{Relevant Coursework: }{#1}\vspace{-4pt}}}
+
+% \newcommand{\classesList}[4]{
+%     \item\small{
+%         {#1 #2 #3 #4 \vspace{-2pt}}
+%   }
+% }
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-1pt}\item
+    \begin{tabular*}{1.0\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{\small #2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeSubSubheading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \textit{\small#1} & \textit{\small #2} \\
+    \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{1.0\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & \textbf{\small #2}\\
+    \end{tabular*}\vspace{-5pt}
+}
+
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.0in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}[leftmargin=0.15in, label=$\bullet$]}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+%-------------------------------------------
+
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+{\Huge \textbf{Shreyansh Kabra}} \\
+    \small Los Angeles, CA $\cdot$
+    \href{https://www.linkedin.com/in/shreyansh-kabra/}
+    {linkedin.com/in/shreyansh-kabra} $\cdot$
+    \href{https://github.com/kabrashrey}
+    {Github} $\cdot$
+    \href{https://kabrashrey.github.io/shreyansh_kabra/}
+    {Portfolio}
+\end{center}
+
+%----------HEADING END----------
+
+%-----------------Summary-------------------
+\vspace{-10pt}
+\section{Summary}
+    \small{Software Engineer and USC MSCS candidate with 2+ years of production experience across full-stack development, cloud infrastructure, and distributed systems, supported by cloud-scale expertise gained at AWS.}
+\vspace{-10pt}
+
+%-----------------Professional Experience Start---------------
+\section{Professional Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Software Development Engineer Intern}{May 2026 - Aug 2026}
+      {Amazon Web Services (Amazon Connect)}{Seattle, WA}
+
+      \resumeItemListStart
+        \item{Designed and shipped a distributed Redis L2 cache (ElastiCache Serverless) beneath a per-host in-memory L1 (Caffeine) cache for Amazon Connect's real-time agent-routing metrics, cutting redundant downstream fetches by 90\% (118K to 12K calls per cycle) across a 591-host fleet.}
+        \item{Built a fault-tolerant read-through client (Lettuce) with a 100ms command timeout and a write-guard against cache poisoning, sustaining single-digit-millisecond p99 reads with clean fallback to source systems on any cache miss or failure.}
+        \item{Gated the launch behind a DynamoDB-backed dynamic feature flag (instant kill switch, sub-60s rollback) emitting CloudWatch hit/miss/stale metrics, and validated it with unit and integration tests for a zero-downtime rollout.}
+      \resumeItemListEnd
+%---------------------------------------------------------
+    \resumeSubheading
+      {Cloud Developer 1}{Aug 2022 - Dec 2024}
+      {Hewlett Packard Enterprise}{Bangalore, India}
+
+      \resumeItemListStart
+        \item{Built 100+ RESTful APIs using Python, Django, and DRF for the GreenLake edge-to-cloud platform, driving high-volume synchronization between PostgreSQL and ServiceNow instances.}
+        \item{Architected an asynchronous email notification system (API + UI), decoupling message processing from the request path and lifting operational efficiency by 80\%.}
+        \item{Reworked cross-module integrations for the Service Insights Portal, cutting submission errors by 50\% through stronger validation logic and mentoring 3 junior developers on API design.}
+      \resumeItemListEnd
+%---------------------------------------------------------
+    \resumeSubheading
+      {R\&D Intern, NaaS Team}{Jan 2022 - Aug 2022}
+      {Hewlett Packard Enterprise}{Bangalore, India}
+
+          \resumeItemListStart
+            \item{Developed an asynchronous Python package to automate network device calibration, removing over 90\% of manual work and improving reliability at scale.}
+            \item{Streamlined troubleshooting report generation and execution, trimming task completion time by 50\% and manual effort by 70\%.}
+        \resumeItemListEnd
+   \resumeSubHeadingListEnd
+%--------------------Professional Experience End ------------
+
+%-----------Technical SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.0in, label={}]
+    \small{\item{
+     \textbf{Languages \& Frameworks}{: Python, JavaScript, C++, SQL, NoSQL, HTML5, CSS3, Django, React.js, Node.js} \\
+     \textbf{Cloud, Tools \& AI}{: AWS (ElastiCache, CloudWatch), Google Cloud Platform (GCP), Git, Postman, AWS Kiro, Claude Code, Ollama} \\
+     
+     \textbf{Databases \& Concepts}{: PostgreSQL, MongoDB, MySQL, Redis, REST APIs, Microservices, Distributed Systems, Data Structures \& Algorithms, System Design, RAG}
+    }}
+ \end{itemize}
+%-----------Technical SKILLS END-----------
+
+%----------------------EDUCATION Start-------------------------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Master of Science, Computer Science}{Jan 2025 - Dec 2026 (Expected)}
+      {University of Southern California}{Los Angeles, CA}
+    \resumeSubheading
+      {Bachelor of Technology, Computer Science and Engineering}{Aug 2018 - May 2022}
+      {JECRC University}{Jaipur, India}
+  \resumeSubHeadingListEnd
+%----------------------EDUCATION End-------------------------
+
+%-----------PROJECTS Start -----------------------
+\section{Academic Projects}
+    \resumeSubHeadingListStart
+        %-----------PROJECTS 1 -----------------------
+        \resumeProjectHeading
+        {\textbf{Hallucination-Resistant Multi-Hop QA Pipeline} $|$\emph{Python, FAISS, BM25, Ollama, HuggingFace}}{Jan 2026 - May 2026}
+            \resumeItemListStart
+                \item{Constructed a seven-stage RAG pipeline for multi-hop question answering on HotpotQA (7,400+ examples), fusing BM25 and FAISS retrieval via Reciprocal Rank Fusion with iterative two-hop entity extraction.}
+                \item{Added cross-encoder reranking and a post-generation verification layer (NLI, lexical overlap), reaching 68\% Exact Match and 80\% F1 while curbing hallucination across 4,800+ lines of Python.}
+            \resumeItemListEnd
+        %-----------PROJECTS 2 -----------------------
+        \resumeProjectHeading
+        {\textbf{Mental Health Signal Detector} $|$\emph{NLP, RAG, RoBERTa, FAISS, Ollama}}{Aug 2025 - Dec 2025}
+          \resumeItemListStart
+                \item{Fine-tuned RoBERTa-Large with LoRA to classify mental-health intent and concern levels, scoring 0.81 F1 within a hierarchical NLP framework optimized for memory efficiency.}
+                \item{Paired FAISS vector search with Flan-T5 in a retrieval-augmented system to generate grounded, safety-compliant support suggestions from 6,000+ curated samples.}
+      \resumeItemListEnd
+        %-----------PROJECTS 3 -----------------------
+        \resumeProjectHeading
+          {\textbf{Artist Search Platform} $|$\emph{React.js, Node.js, MongoDB}}{Mar 2025 - May 2025}
+              \resumeItemListStart
+                  \item{Crafted a full-stack app (React.js web + native Android in Kotlin) on a Node.js/Express backend, serving Artsy data on 100,000+ artists and artworks.}
+                  \item{Secured access with JWT authentication over structured MongoDB collections, achieving 100\% Lighthouse scores on mobile and desktop.}
+          \resumeItemListEnd
+ \resumeSubHeadingListEnd
+%-------------------------Projects End-------------------------
+\end{document}
+%------------------------ Resume End ------------------------
