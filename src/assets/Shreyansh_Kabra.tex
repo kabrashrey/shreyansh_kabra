@@ -111,7 +111,7 @@
     \href{https://www.linkedin.com/in/shreyansh-kabra/}
     {linkedin.com/in/shreyansh-kabra} $\cdot$
     \href{https://github.com/kabrashrey}
-    {Github} $\cdot$
+    {GitHub} $\cdot$
     \href{https://kabrashrey.github.io/shreyansh_kabra/}
     {Portfolio}
 \end{center}
@@ -133,7 +133,7 @@
 
       \resumeItemListStart
         \item{Designed and shipped a distributed Redis L2 cache (ElastiCache Serverless) beneath a per-host in-memory L1 (Caffeine) cache for Amazon Connect's real-time agent-routing metrics, cutting redundant downstream fetches by 90\% (118K to 12K calls per cycle) across a 591-host fleet.}
-        \item{Built a fault-tolerant read-through client (Lettuce) with a 100ms command timeout and a write-guard against cache poisoning, sustaining single-digit-millisecond p99 reads with clean fallback to source systems on any cache miss or failure.}
+        \item{Built a fault-tolerant read-through client (Lettuce) with a 100ms command timeout and a write-guard against cache poisoning, sustaining single-digit-millisecond p99 read latency with clean fallback to source systems on any cache miss or failure.}
         \item{Gated the launch behind a DynamoDB-backed dynamic feature flag (instant kill switch, sub-60s rollback) emitting CloudWatch hit/miss/stale metrics, and validated it with unit and integration tests for a zero-downtime rollout.}
       \resumeItemListEnd
 %---------------------------------------------------------
@@ -142,8 +142,8 @@
       {Hewlett Packard Enterprise}{Bangalore, India}
 
       \resumeItemListStart
-        \item{Built 100+ RESTful APIs using Python, Django, and DRF for the GreenLake edge-to-cloud platform, driving high-volume synchronization between PostgreSQL and ServiceNow instances.}
-        \item{Architected an asynchronous email notification system (API + UI), decoupling message processing from the request path and lifting operational efficiency by 80\%.}
+        \item{Built 100+ scalable RESTful APIs using Python, Django, and DRF for the GreenLake edge-to-cloud platform, driving high-volume synchronization between PostgreSQL and ServiceNow instances.}
+        \item{Architected an asynchronous, event-driven email notification system (API + UI), decoupling message processing from the request path and lifting operational efficiency by 80\%.}
         \item{Reworked cross-module integrations for the Service Insights Portal, cutting submission errors by 50\% through stronger validation logic and mentoring 3 junior developers on API design.}
       \resumeItemListEnd
 %---------------------------------------------------------
@@ -152,7 +152,7 @@
       {Hewlett Packard Enterprise}{Bangalore, India}
 
           \resumeItemListStart
-            \item{Developed an asynchronous Python package to automate network device calibration, removing over 90\% of manual work and improving reliability at scale.}
+            \item{Developed an asynchronous Python package to automate network device calibration, removing 90\% of manual work and improving reliability at scale.}
             \item{Streamlined troubleshooting report generation and execution, trimming task completion time by 50\% and manual effort by 70\%.}
         \resumeItemListEnd
    \resumeSubHeadingListEnd
@@ -162,8 +162,8 @@
 \section{Technical Skills}
  \begin{itemize}[leftmargin=0.0in, label={}]
     \small{\item{
-     \textbf{Languages \& Frameworks}{: Python, JavaScript, C++, SQL, NoSQL, HTML5, CSS3, Django, React.js, Node.js} \\
-     \textbf{Cloud, Tools \& AI}{: AWS (ElastiCache, CloudWatch), Google Cloud Platform (GCP), Git, Postman, AWS Kiro, Claude Code, Ollama} \\
+     \textbf{Languages \& Frameworks}{: Python, Java, JavaScript, TypeScript, C++, SQL, NoSQL, HTML5, CSS3, Django, React.js, Node.js} \\
+     \textbf{Cloud, Tools \& AI}{: AWS (ElastiCache, CloudWatch), Google Cloud Platform (GCP), Git, Docker, Postman, AWS Kiro, Claude Code, Ollama} \\
      
      \textbf{Databases \& Concepts}{: PostgreSQL, MongoDB, MySQL, Redis, REST APIs, Microservices, Distributed Systems, Data Structures \& Algorithms, System Design, RAG}
     }}
@@ -174,7 +174,7 @@
 \section{Education}
   \resumeSubHeadingListStart
     \resumeSubheading
-      {Master of Science, Computer Science}{Jan 2025 - Dec 2026 (Expected)}
+      {Master of Science, Computer Science}{Jan 2025 - Dec 2026}
       {University of Southern California}{Los Angeles, CA}
     \resumeSubheading
       {Bachelor of Technology, Computer Science and Engineering}{Aug 2018 - May 2022}
@@ -185,6 +185,13 @@
 %-----------PROJECTS Start -----------------------
 \section{Academic Projects}
     \resumeSubHeadingListStart
+        %-----------PROJECT: CAPSTONE -----------------------
+        \resumeProjectHeading
+        {\textbf{Clinical-Trial Matcher with a Trial-Site Agent} $|$\emph{Python, LangGraph, FastAPI, A2A, Cloud Run, Firestore}}{Aug 2026 - Dec 2026}
+            \resumeItemListStart
+                \item{Built a LangGraph agent on Cloud Run that matches de-identified patient notes to ClinicalTrials.gov trials using iterative agentic RAG, self-correcting verdicts, Firestore-backed memory, and human-in-the-loop approval before any referral leaves the app.}
+                \item{Sent approved referrals over the A2A protocol to a separate trial-site agent and enforced guardrails in code, blocking 11/11 prompt-injection and exfiltration attacks with 99.2\% of cited eligibility quotes verified on TREC 2022.}
+            \resumeItemListEnd
         %-----------PROJECTS 1 -----------------------
         \resumeProjectHeading
         {\textbf{Hallucination-Resistant Multi-Hop QA Pipeline} $|$\emph{Python, FAISS, BM25, Ollama, HuggingFace}}{Jan 2026 - May 2026}
@@ -192,13 +199,6 @@
                 \item{Constructed a seven-stage RAG pipeline for multi-hop question answering on HotpotQA (7,400+ examples), fusing BM25 and FAISS retrieval via Reciprocal Rank Fusion with iterative two-hop entity extraction.}
                 \item{Added cross-encoder reranking and a post-generation verification layer (NLI, lexical overlap), reaching 68\% Exact Match and 80\% F1 while curbing hallucination across 4,800+ lines of Python.}
             \resumeItemListEnd
-        %-----------PROJECTS 2 -----------------------
-        \resumeProjectHeading
-        {\textbf{Mental Health Signal Detector} $|$\emph{NLP, RAG, RoBERTa, FAISS, Ollama}}{Aug 2025 - Dec 2025}
-          \resumeItemListStart
-                \item{Fine-tuned RoBERTa-Large with LoRA to classify mental-health intent and concern levels, scoring 0.81 F1 within a hierarchical NLP framework optimized for memory efficiency.}
-                \item{Paired FAISS vector search with Flan-T5 in a retrieval-augmented system to generate grounded, safety-compliant support suggestions from 6,000+ curated samples.}
-      \resumeItemListEnd
         %-----------PROJECTS 3 -----------------------
         \resumeProjectHeading
           {\textbf{Artist Search Platform} $|$\emph{React.js, Node.js, MongoDB}}{Mar 2025 - May 2025}
